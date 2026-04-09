@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { GraduationCap, Compass, Target, ArrowRight, Shield } from "lucide-react";
+import { GraduationCap, Target, ArrowRight, Shield } from "lucide-react";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -16,11 +16,16 @@ const Index = () => {
       {/* Header */}
       <header className="flex justify-between items-center px-6 py-4 max-w-6xl mx-auto">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "var(--gradient-primary)" }}>
-            <Compass className="h-5 w-5 text-primary-foreground" />
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center"
+            style={{ background: "var(--gradient-primary)" }}
+          >
+            {/* Your favicon as logo */}
+            <img src="/favicon.ico" className="h-5 w-5" />
           </div>
-          <span className="font-bold text-lg">CareerPath</span>
+          <span className="font-bold text-lg">Career Compass</span>
         </div>
+
         <Button
           variant="ghost"
           size="sm"
@@ -37,13 +42,16 @@ const Index = () => {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
             <Target className="h-4 w-4" /> AI-Powered Career Assessment
           </div>
+
           <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
             Discover Your <span className="gradient-text">Perfect Career</span>
           </h1>
+
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
             Answer thoughtful questions about your interests, skills, and values.
             We'll match you with the career that fits you best — with clear reasoning.
           </p>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
@@ -64,19 +72,22 @@ const Index = () => {
             {
               icon: GraduationCap,
               title: "For Students",
-              description: "Tailored for students exploring career options after school or college.",
+              description:
+                "Tailored for students exploring career options after school or college.",
               gradient: "var(--gradient-primary)",
             },
             {
               icon: Target,
               title: "Smart Matching",
-              description: "15+ carefully crafted questions analyze your unique strengths and interests.",
+              description:
+                "15+ carefully crafted questions analyze your unique strengths and interests.",
               gradient: "var(--gradient-warm)",
             },
             {
-              icon: Compass,
+              icon: GraduationCap,
               title: "Clear Guidance",
-              description: "Get a detailed career recommendation with strong reasoning behind it.",
+              description:
+                "Get a detailed career recommendation with strong reasoning behind it.",
               gradient: "var(--gradient-primary)",
             },
           ].map((feature, i) => (
@@ -92,7 +103,9 @@ const Index = () => {
                 <feature.icon className="h-6 w-6 text-primary-foreground" />
               </div>
               <h3 className="text-lg font-bold mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm">{feature.description}</p>
+              <p className="text-muted-foreground text-sm">
+                {feature.description}
+              </p>
             </div>
           ))}
         </div>
@@ -100,7 +113,7 @@ const Index = () => {
 
       {/* Footer */}
       <footer className="text-center py-8 text-sm text-muted-foreground border-t border-border">
-        <p>© 2026 CareerPath. Helping students find their way.</p>
+        <p>© 2026 Career Compass. Helping students find their way.</p>
       </footer>
     </div>
   );
